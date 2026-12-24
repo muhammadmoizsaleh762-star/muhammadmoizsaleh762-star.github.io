@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muhammad Moiz — Interactive & 3D Developer Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Muhammad Moiz, BSIT student at the University of Sindh building Unity 6 games, React Three Fiber 3D prototypes, web applications, and digital logic projects."
+    />
+    <meta property="og:title" content="Muhammad Moiz — Interactive & 3D Developer Portfolio" />
+    <meta
+      property="og:description"
+      content="Explore interactive case studies spanning 3D endless runners, architectural WebGL prototypes, full-stack web apps, and hardware logic circuits."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('moiz-theme');
+          if (stored !== 'light') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F7F7FC] text-[#111120] dark:bg-[#090910] dark:text-[#F4F4F8] antialiased selection:bg-[#38BDF8] selection:text-[#090910]">
+    <div id="root"></div>
+    <script>
+      (function () {
+        if (window.location.protocol !== 'file:') return;
+        var root = document.getElementById('root');
+        if (!root) return;
+        root.innerHTML =
+          '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#090910;color:#F4F4F8;font-family:Inter,system-ui,sans-serif;">' +
+            '<div style="max-width:540px;width:100%;border:1px solid rgba(255,255,255,0.12);border-radius:18px;background:#11111B;padding:28px 30px;box-shadow:0 24px 60px rgba(0,0,0,0.45);">' +
+              '<p style="margin:0 0 8px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#38BDF8;font-weight:600;">moiz.dev · Local Setup</p>' +
+              '<h1 style="margin:0 0 12px;font-size:22px;line-height:1.3;">This app needs a local server to run</h1>' +
+              '<p style="margin:0 0 18px;font-size:14px;line-height:1.6;color:#A6A6BE;">Double-clicking <strong>index.html</strong> opens it as a static file, so browsers cannot load React/TypeScript or the Ask AI chatbot. Open a terminal in this folder and run:</p>' +
+              '<pre style="margin:0 0 18px;padding:14px 16px;border-radius:12px;background:#090910;border:1px solid rgba(255,255,255,0.08);color:#E2E8F0;font-size:13px;line-height:1.7;overflow-x:auto;">npm install\nnpm run dev</pre>' +
+              '<p style="margin:0;font-size:13px;line-height:1.6;color:#A6A6BE;">Then open <strong style="color:#38BDF8;">http://localhost:3000</strong> in your browser. For the Ask AI chatbot, copy <code>.env.example</code> to <code>.env</code> and add your <code>GEMINI_API_KEY</code>.</p>' +
+            '</div>' +
+          '</div>';
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

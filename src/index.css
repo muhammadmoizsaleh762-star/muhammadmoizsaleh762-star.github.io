@@ -1,0 +1,289 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --canvas: #f7f7fc;
+    --surface: #ffffff;
+    --surface-subtle: #efeff8;
+    --border-hairline: #e2e2f0;
+    --ink: #111120;
+    --ink-muted: #55556d;
+    --sky: #2563eb;
+    --coral: #e11d48;
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .dark {
+    --canvas: #090910;
+    --surface: #11111b;
+    --surface-subtle: #181826;
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --ink: #f4f4f8;
+    --ink-muted: #9494ac;
+    --sky: #38bdf8;
+    --coral: #fb7185;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--canvas);
+    color: var(--ink);
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    transition: background-color 360ms var(--ease-smooth),
+      color 360ms var(--ease-smooth);
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    overflow-x: clip;
+    transition: background-color 360ms var(--ease-smooth),
+      color 360ms var(--ease-smooth);
+  }
+
+  /* Unified silky transition timing for interactive UI elements */
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  [role="tab"] {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: 280ms;
+    transition-timing-function: var(--ease-smooth);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.dusk-text {
+  background: linear-gradient(125deg, var(--sky), var(--coral));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dusk-bg {
+  background: linear-gradient(135deg, #2563eb, #e11d48);
+  transition: opacity 280ms var(--ease-smooth), transform 280ms var(--ease-smooth),
+    box-shadow 280ms var(--ease-smooth);
+}
+
+.dark .dusk-bg {
+  background: linear-gradient(135deg, #38bdf8, #fb7185);
+}
+
+.dusk-washes {
+  position: fixed;
+  background-image:
+    radial-gradient(480px circle at 88% 8%, rgba(37, 99, 235, 0.09), transparent 72%),
+    radial-gradient(460px circle at 6% 48%, rgba(225, 29, 72, 0.075), transparent 72%),
+    radial-gradient(440px circle at 76% 96%, rgba(37, 99, 235, 0.06), transparent 72%);
+  transition: opacity 420ms var(--ease-smooth);
+}
+
+.dark .dusk-washes {
+  background-image:
+    radial-gradient(480px circle at 88% 8%, rgba(56, 189, 248, 0.11), transparent 72%),
+    radial-gradient(460px circle at 6% 48%, rgba(251, 113, 133, 0.09), transparent 72%),
+    radial-gradient(440px circle at 76% 96%, rgba(56, 189, 248, 0.075), transparent 72%);
+}
+
+/* Custom cursor hiding only on fine-pointer desktops when active */
+@media (pointer: fine) and (hover: hover) {
+  html.has-custom-cursor,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role="button"],
+  html.has-custom-cursor [role="tab"] {
+    cursor: none !important;
+  }
+
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea,
+  html.has-custom-cursor select {
+    cursor: text !important;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 680ms var(--ease-smooth) both;
+}
+
+.animate-modal-in {
+  animation: modalIn 360ms var(--ease-smooth) both;
+}
+
+.animate-backdrop-in {
+  animation: backdropIn 280ms var(--ease-smooth) both;
+}
+
+.animate-panel-in {
+  animation: panelIn 320ms var(--ease-smooth) both;
+}
+
+.animate-dropdown-in {
+  animation: dropdownIn 280ms var(--ease-smooth) both;
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 720ms var(--ease-smooth),
+    transform 720ms var(--ease-smooth);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes roboTailWag {
+  0%,
+  100% {
+    transform: rotate(-16deg);
+  }
+  50% {
+    transform: rotate(24deg);
+  }
+}
+
+.robo-tail {
+  transform-box: view-box;
+  transform-origin: 60px 69px;
+  animation: roboTailWag 0.95s ease-in-out infinite;
+}
+
+.group:hover .robo-tail {
+  animation-duration: 0.36s;
+}
+
+@keyframes roboBlink {
+  0%,
+  44%,
+  48%,
+  100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(0.14);
+  }
+}
+
+.robo-eyes-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: roboBlink 4.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  [role="tab"] {
+    transition-duration: 0ms !important;
+  }
+  .animate-fade-up,
+  .animate-modal-in,
+  .animate-backdrop-in,
+  .animate-panel-in,
+  .animate-dropdown-in,
+  .robo-tail,
+  .robo-eyes-blink {
+    animation: none !important;
+  }
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 148, 172, 0.35);
+  border-radius: 9999px;
+  transition: background-color 240ms var(--ease-smooth);
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(56, 189, 248, 0.65);
+}
