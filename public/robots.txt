@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://muhammadmoizsaleh762-star.github.io/sitemap.xml
