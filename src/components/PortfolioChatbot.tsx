@@ -7,6 +7,10 @@ import {
   parseSseChunk,
   type ChatMessage,
 } from '../utils/chatContext';
+import {
+  generateLocalPortfolioReply,
+  shouldUseStaticBotFallback,
+} from '../utils/portfolioBotFallback';
 import { RoboDogAvatar, RoboDogMascot } from './RoboDogMascot';
 
 interface PortfolioChatbotProps {
@@ -156,6 +160,18 @@ export function PortfolioChatbot({ hidden = false }: PortfolioChatbotProps) {
         });
 
         const contentType = res.headers.get('content-type') || '';
+
+        // Static hosts like GitHub Pages return 404/405/HTML for POST /api/chat;
+        // respond instantly using verified portfolio data instead of showing an error.
+        if (shouldUseStaticBotFallback(res.status, contentType)) {
+          const localReply = generateLocalPortfolioReply(text);
+          setMessages((prev) => [
+            ...prev,
+            { id: assistantId, role: 'assistant', text: localReply },
+          ]);
+          return;
+        }
+
         if (!res.ok) {
           const errPayload = (await res.json().catch(() => null)) as { error?: string } | null;
           throw new Error(
@@ -207,9 +223,12 @@ export function PortfolioChatbot({ hidden = false }: PortfolioChatbotProps) {
             error?: string;
           } | null;
           if (!payload?.reply) {
-            throw new Error(
-              payload?.error || 'Unable to get a reply right now. Please try again.'
-            );
+            const localReply = generateLocalPortfolioReply(text);
+            setMessages((prev) => [
+              ...prev,
+              { id: assistantId, role: 'assistant', text: localReply },
+            ]);
+            return;
           }
           setMessages((prev) => [
             ...prev,
@@ -218,6 +237,15 @@ export function PortfolioChatbot({ hidden = false }: PortfolioChatbotProps) {
         }
       } catch (err) {
         if ((err as { name?: string })?.name === 'AbortError') return;
+        // Network failure (offline / unreachable backend) falls back to local portfolio guide
+        if (err instanceof TypeError) {
+          const localReply = generateLocalPortfolioReply(text);
+          setMessages((prev) => [
+            ...prev.filter((m) => m.id !== assistantId),
+            { id: assistantId, role: 'assistant', text: localReply },
+          ]);
+          return;
+        }
         const message =
           err instanceof Error
             ? err.message
