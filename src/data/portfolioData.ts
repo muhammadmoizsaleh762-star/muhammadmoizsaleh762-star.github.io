@@ -152,6 +152,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     stack: ['React Three Fiber', 'Next.js', 'WebGL', 'Vercel', 'Netlify'],
     featured: true,
     demoType: 'farmhouse',
+    liveUrl: 'https://the-gathering-farmhouse.netlify.app',
     overview: {
       context:
         'A browser-native architectural showcase designed so stakeholders can explore farmhouse spatial proportions and exterior volumes interactively without installing desktop CAD tools.',
@@ -254,6 +255,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     stack: ['HTML5', 'CSS3', 'Responsive Design', 'Multi-Page UX'],
     featured: false,
     demoType: 'apex',
+    liveUrl: 'https://apex-mobile-gear.netlify.app',
     overview: {
       context:
         'Part of a series of multi-page responsive web prototypes created to sharpen semantic markup, layout rhythm, and cross-viewport typography without heavy framework overhead.',

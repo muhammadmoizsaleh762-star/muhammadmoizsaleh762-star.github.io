@@ -13,6 +13,7 @@ import { ContactSection } from './components/ContactSection';
 import { DownloadCvButton } from './components/DownloadCvButton';
 import { SocialIconLinks } from './components/SocialIconLinks';
 import { PortfolioChatbot } from './components/PortfolioChatbot';
+import { PortfolioLoader } from './components/PortfolioLoader';
 
 // Code-split interactive modals and canvas demos off the initial render path
 const CaseStudyModal = lazy(() =>
@@ -27,6 +28,12 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectCaseStudy | null>(null);
   const [cvPreviewOpen, setCvPreviewOpen] = useState(false);
   const [showTopBtn, setShowTopBtn] = useState(false);
+  const [revealPhase, setRevealPhase] = useState<'loading' | 'revealing' | 'done'>('loading');
+
+  const handleRevealStart = useCallback(() => setRevealPhase('revealing'), []);
+  const handleLoaderDone = useCallback(() => setRevealPhase('done'), []);
+  const isLoading = revealPhase === 'loading';
+  const showLoaderOverlay = revealPhase !== 'done';
 
   useScrollReveal();
 
@@ -113,7 +120,10 @@ export default function App() {
   );
 
   return (
-    <div className="relative min-h-screen bg-[#F7F7FC] text-[#111120] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] dark:bg-[#090910] dark:text-[#F4F4F8]">
+    <div
+      data-reveal={revealPhase}
+      className="relative min-h-screen bg-[#F7F7FC] text-[#111120] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] dark:bg-[#090910] dark:text-[#F4F4F8]"
+    >
       <a
         href="#work"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-xl focus:bg-[#2563EB] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white dark:focus:bg-[#38BDF8] dark:focus:text-[#090910]"
@@ -121,7 +131,13 @@ export default function App() {
         Skip to selected work
       </a>
 
-      <InteractiveBackground theme={theme} paused={Boolean(selectedProject || cvPreviewOpen)} />
+      {showLoaderOverlay && (
+        <PortfolioLoader onRevealStart={handleRevealStart} onDone={handleLoaderDone} />
+      )}
+      <InteractiveBackground
+        theme={theme}
+        paused={Boolean(isLoading || selectedProject || cvPreviewOpen)}
+      />
       <CustomCursor />
       <Header
         theme={theme}
@@ -184,13 +200,13 @@ export default function App() {
         aria-label="Scroll back to top"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         className={`fixed bottom-32 right-6 z-40 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E2E2F0] bg-white/92 text-[#111120] shadow-lg backdrop-blur-sm transition-all duration-300 hover:border-[#2563EB] hover:text-[#2563EB] sm:bottom-36 sm:right-8 dark:border-white/10 dark:bg-[#11111B]/92 dark:text-[#F4F4F8] dark:hover:border-[#38BDF8] dark:hover:text-[#38BDF8] ${
-          showTopBtn ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
+          !isLoading && showTopBtn ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
         }`}
       >
         <ArrowUp className="h-4 w-4" aria-hidden="true" />
       </button>
 
-      <PortfolioChatbot hidden={Boolean(selectedProject || cvPreviewOpen)} />
+      <PortfolioChatbot hidden={Boolean(isLoading || selectedProject || cvPreviewOpen)} />
 
       {selectedProject && (
         <Suspense fallback={null}>

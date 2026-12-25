@@ -244,6 +244,267 @@
   animation: roboBlink 4.8s ease-in-out infinite;
 }
 
+@keyframes loaderSpinCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loaderSpinCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes loaderCoreFloat {
+  0%,
+  100% {
+    transform: translate3d(0, -4px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, 4px, 0) scale(1.045);
+  }
+}
+
+@keyframes loaderAuraDriftA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(-34px, 26px, 0) scale(1.12);
+    opacity: 0.85;
+  }
+}
+
+@keyframes loaderAuraDriftB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate3d(38px, -28px, 0) scale(0.95);
+    opacity: 0.82;
+  }
+}
+
+@keyframes loaderTwinkle {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes loaderShimmer {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(220%, 0, 0);
+  }
+}
+
+@keyframes loaderWave {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes loaderRingBurst {
+  from {
+    opacity: 0.85;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+@keyframes loaderRingBurstSlow {
+  from {
+    opacity: 0.55;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.05);
+  }
+}
+
+@keyframes loaderSeamSweep {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  38% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1.04);
+    opacity: 0;
+  }
+}
+
+@keyframes loaderGlowPulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.32));
+  }
+  50% {
+    filter: drop-shadow(0 0 26px rgba(251, 113, 133, 0.52));
+  }
+}
+
+@keyframes loaderCrestSpin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.12);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes portfolioStageReveal {
+  from {
+    opacity: 0.2;
+    transform: translate3d(0, 28px, 0) scale(0.955);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes portfolioHeaderReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.loader-spin-cw {
+  animation: loaderSpinCW 11s linear infinite;
+}
+
+.loader-spin-ccw {
+  animation: loaderSpinCCW 15s linear infinite;
+}
+
+.loader-spin-fast {
+  animation: loaderSpinCW 4.8s linear infinite;
+}
+
+.loader-spin-med-ccw {
+  animation: loaderSpinCCW 6.4s linear infinite;
+}
+
+.loader-crest-spin {
+  animation: loaderCrestSpin 8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.loader-crest-spin-rev {
+  animation: loaderCrestSpin 6s linear infinite reverse;
+}
+
+.loader-core-float {
+  animation: loaderCoreFloat 2.6s ease-in-out infinite;
+}
+
+.loader-aura-a {
+  animation: loaderAuraDriftA 7.5s ease-in-out infinite;
+}
+
+.loader-aura-b {
+  animation: loaderAuraDriftB 9s ease-in-out infinite;
+}
+
+.loader-twinkle {
+  animation: loaderTwinkle 2.2s ease-in-out infinite;
+}
+
+.loader-shimmer {
+  animation: loaderShimmer 1.15s linear infinite;
+}
+
+.loader-glow-pulse {
+  animation: loaderGlowPulse 2.4s ease-in-out infinite;
+}
+
+.loader-wave-bar {
+  transform-origin: bottom center;
+  animation: loaderWave 0.9s ease-in-out infinite;
+}
+
+.loader-ring-burst {
+  animation: loaderRingBurst 720ms var(--ease-smooth) forwards;
+}
+
+.loader-ring-burst-slow {
+  animation: loaderRingBurstSlow 920ms var(--ease-smooth) forwards;
+}
+
+.loader-seam-sweep {
+  animation: loaderSeamSweep 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Hold hero entrance animations cleanly until the loader shutters begin splitting */
+[data-reveal="loading"] .animate-fade-up {
+  animation-play-state: paused;
+  opacity: 0;
+}
+
+[data-reveal="loading"] > main {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.955);
+}
+
+[data-reveal="loading"] > header {
+  opacity: 0;
+  transform: translate3d(0, -18px, 0);
+}
+
+[data-reveal="revealing"] > main {
+  animation: portfolioStageReveal 880ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+}
+
+[data-reveal="revealing"] > header {
+  animation: portfolioHeaderReveal 680ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+[data-reveal="revealing"] .animate-fade-up {
+  animation-play-state: running;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -262,8 +523,32 @@
   .animate-panel-in,
   .animate-dropdown-in,
   .robo-tail,
-  .robo-eyes-blink {
+  .robo-eyes-blink,
+  .loader-spin-cw,
+  .loader-spin-ccw,
+  .loader-spin-fast,
+  .loader-spin-med-ccw,
+  .loader-crest-spin,
+  .loader-crest-spin-rev,
+  .loader-core-float,
+  .loader-aura-a,
+  .loader-aura-b,
+  .loader-twinkle,
+  .loader-shimmer,
+  .loader-glow-pulse,
+  .loader-wave-bar,
+  .loader-ring-burst,
+  .loader-ring-burst-slow,
+  .loader-seam-sweep,
+  [data-reveal="revealing"] > main,
+  [data-reveal="revealing"] > header {
     animation: none !important;
+  }
+  [data-reveal="loading"] > main,
+  [data-reveal="loading"] > header,
+  [data-reveal="loading"] .animate-fade-up {
+    opacity: 1 !important;
+    transform: none !important;
   }
   .reveal-section {
     opacity: 1 !important;
