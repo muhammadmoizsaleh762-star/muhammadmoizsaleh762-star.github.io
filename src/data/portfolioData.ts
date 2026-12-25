@@ -204,6 +204,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     stack: ['GitHub Codespaces', 'Cloud Hosting', 'HTML5', 'CSS3', 'JavaScript'],
     featured: false,
     demoType: 'qr-order',
+    liveUrl: 'https://mirchi360-qr-code.netlify.app/',
     repoUrl: 'https://github.com/muhammadmoizsaleh762-star/QR-ORDER',
     overview: {
       context:
