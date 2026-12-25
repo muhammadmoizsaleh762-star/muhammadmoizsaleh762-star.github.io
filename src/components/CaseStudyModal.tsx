@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ExternalLink, Github, Link2, X } from 'lucide-react';
 import type { ProjectCaseStudy } from '../data/portfolioData';
 import { FarmhouseDemo, RunnerDemo } from './demos/SpatialDemos';
 import {
@@ -19,9 +19,11 @@ type ModalTab = 'demo' | 'overview' | 'architecture';
 
 export function CaseStudyModal({ project, onClose, onNavigate }: CaseStudyModalProps) {
   const [activeTab, setActiveTab] = useState<ModalTab>('demo');
+  const [copiedLink, setCopiedLink] = useState(false);
 
   useEffect(() => {
     setActiveTab('demo');
+    setCopiedLink(false);
   }, [project?.id]);
 
   useEffect(() => {
@@ -109,6 +111,58 @@ export function CaseStudyModal({ project, onClose, onNavigate }: CaseStudyModalP
                 </p>
               </div>
             ))}
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            {project.liveUrl ? (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="dusk-bg inline-flex min-h-[36px] items-center gap-1.5 rounded-xl px-4 text-xs font-semibold text-white shadow-sm transition-opacity hover:opacity-90 dark:text-[#090910]"
+              >
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Open project</span>
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={async () => {
+                  const shareUrl = `${window.location.origin}${window.location.pathname}#work/${project.id}`;
+                  try {
+                    await navigator.clipboard.writeText(shareUrl);
+                    setCopiedLink(true);
+                    window.setTimeout(() => setCopiedLink(false), 1800);
+                  } catch {
+                    // Clipboard blocked
+                  }
+                }}
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[#E2E2F0] bg-white px-3.5 text-xs font-semibold text-[#55556D] transition-colors hover:border-[#2563EB] hover:text-[#2563EB] dark:border-white/10 dark:bg-[#090910] dark:text-[#9494AC] dark:hover:border-[#38BDF8] dark:hover:text-[#38BDF8]"
+              >
+                {copiedLink ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-[#2563EB] dark:text-[#38BDF8]" aria-hidden="true" />
+                    <span>Link copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Copy project link</span>
+                  </>
+                )}
+              </button>
+            )}
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[#E2E2F0] bg-white px-3.5 text-xs font-semibold text-[#111120] transition-colors hover:border-[#2563EB] hover:text-[#2563EB] dark:border-white/10 dark:bg-[#090910] dark:text-[#F4F4F8] dark:hover:border-[#38BDF8] dark:hover:text-[#38BDF8]"
+              >
+                <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Source Code</span>
+              </a>
+            )}
           </div>
 
           <div

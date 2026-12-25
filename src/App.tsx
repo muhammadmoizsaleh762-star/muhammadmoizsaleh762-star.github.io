@@ -59,20 +59,58 @@ export default function App() {
 
   const openCvPreview = useCallback(() => setCvPreviewOpen(true), []);
   const closeCvPreview = useCallback(() => setCvPreviewOpen(false), []);
-  const closeProject = useCallback(() => setSelectedProject(null), []);
 
-  const handleNavigateProject = useCallback((direction: 'prev' | 'next') => {
-    setSelectedProject((current) => {
-      if (!current) return null;
-      const idx = PROJECTS.findIndex((p) => p.id === current.id);
-      if (idx === -1) return null;
-      const nextIdx =
-        direction === 'next'
-          ? (idx + 1) % PROJECTS.length
-          : (idx - 1 + PROJECTS.length) % PROJECTS.length;
-      return PROJECTS[nextIdx];
-    });
+  const syncProjectHash = useCallback((projectId: string | null) => {
+    const nextHash = projectId ? `#work/${projectId}` : '#work';
+    if (window.location.hash !== nextHash) {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${nextHash}`);
+    }
   }, []);
+
+  const openProject = useCallback(
+    (project: ProjectCaseStudy) => {
+      setSelectedProject(project);
+      syncProjectHash(project.id);
+    },
+    [syncProjectHash]
+  );
+
+  const closeProject = useCallback(() => {
+    setSelectedProject(null);
+    if (window.location.hash.startsWith('#work/')) {
+      syncProjectHash(null);
+    }
+  }, [syncProjectHash]);
+
+  useEffect(() => {
+    const openFromHash = () => {
+      const match = window.location.hash.match(/^#work\/([a-z0-9-]+)$/i);
+      if (!match) return;
+      const found = PROJECTS.find((p) => p.id === match[1]);
+      if (found) setSelectedProject(found);
+    };
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+    return () => window.removeEventListener('hashchange', openFromHash);
+  }, []);
+
+  const handleNavigateProject = useCallback(
+    (direction: 'prev' | 'next') => {
+      setSelectedProject((current) => {
+        if (!current) return null;
+        const idx = PROJECTS.findIndex((p) => p.id === current.id);
+        if (idx === -1) return null;
+        const nextIdx =
+          direction === 'next'
+            ? (idx + 1) % PROJECTS.length
+            : (idx - 1 + PROJECTS.length) % PROJECTS.length;
+        const nextProject = PROJECTS[nextIdx];
+        syncProjectHash(nextProject.id);
+        return nextProject;
+      });
+    },
+    [syncProjectHash]
+  );
 
   return (
     <div className="relative min-h-screen bg-[#F7F7FC] text-[#111120] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] dark:bg-[#090910] dark:text-[#F4F4F8]">
@@ -93,7 +131,7 @@ export default function App() {
 
       <main className="relative z-10">
         <HeroSection onOpenCvPreview={openCvPreview} />
-        <ProjectsSection onSelectProject={setSelectedProject} />
+        <ProjectsSection onSelectProject={openProject} />
         <AboutSkillsSection theme={theme} onOpenCvPreview={openCvPreview} />
         <CredentialsSection />
         <ContactSection onOpenCvPreview={openCvPreview} />

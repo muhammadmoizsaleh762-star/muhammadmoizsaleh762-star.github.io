@@ -12,6 +12,8 @@ export interface ProjectCaseStudy {
   stack: string[];
   featured: boolean;
   demoType: 'runner' | 'farmhouse' | 'qr-order' | 'apex' | 'travel' | 'logic';
+  liveUrl?: string;
+  repoUrl?: string;
   overview: {
     context: string;
     challenge: string;
@@ -97,6 +99,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     stack: ['Unity 6', 'C#', 'Mixamo', 'WebGL', 'Procedural Audio', 'Netlify'],
     featured: true,
     demoType: 'runner',
+    liveUrl: 'https://endless-runner3d.netlify.app/',
     overview: {
       context:
         'An independently developed 3D endless runner built in Unity 6 to explore responsive character control, real-time animation blending, and cross-platform WebGL optimization.',
@@ -201,6 +204,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     stack: ['GitHub Codespaces', 'Cloud Hosting', 'HTML5', 'CSS3', 'JavaScript'],
     featured: false,
     demoType: 'qr-order',
+    repoUrl: 'https://github.com/muhammadmoizsaleh762-star/QR-ORDER',
     overview: {
       context:
         'A practical web-based ordering prototype reducing manual menu wait times by turning every table into a direct digital ordering entrypoint.',
