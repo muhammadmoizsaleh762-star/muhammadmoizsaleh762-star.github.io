@@ -781,26 +781,26 @@ export function RunnerDemo() {
       </div>
 
       {/* Touch / Click lane controls */}
-      <div className="flex items-center justify-center gap-3">
+      <div className="flex items-center justify-center gap-2 sm:gap-3">
         <button
           type="button"
           disabled={status !== 'playing'}
           onClick={() => shiftLane(-1)}
           aria-label="Move left lane"
-          className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#E2E2F0] bg-white text-xs font-bold text-[#111120] transition-colors hover:border-[#2563EB] hover:text-[#2563EB] disabled:opacity-45 sm:flex-none sm:px-6 dark:border-white/10 dark:bg-[#090910] dark:text-[#F4F4F8] dark:hover:border-[#38BDF8] dark:hover:text-[#38BDF8]"
+          className="inline-flex min-h-[40px] min-w-0 flex-1 items-center justify-center gap-1 rounded-xl border border-[#E2E2F0] bg-white px-2 text-xs font-bold text-[#111120] transition-colors hover:border-[#2563EB] hover:text-[#2563EB] disabled:opacity-45 sm:flex-none sm:gap-1.5 sm:px-6 dark:border-white/10 dark:bg-[#090910] dark:text-[#F4F4F8] dark:hover:border-[#38BDF8] dark:hover:text-[#38BDF8]"
         >
-          <ChevronLeft className="h-4 w-4" />
-          <span>Glide Left</span>
+          <ChevronLeft className="h-4 w-4 shrink-0" />
+          <span className="truncate">Glide Left</span>
         </button>
         <button
           type="button"
           disabled={status !== 'playing'}
           onClick={() => shiftLane(1)}
           aria-label="Move right lane"
-          className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#E2E2F0] bg-white text-xs font-bold text-[#111120] transition-colors hover:border-[#2563EB] hover:text-[#2563EB] disabled:opacity-45 sm:flex-none sm:px-6 dark:border-white/10 dark:bg-[#090910] dark:text-[#F4F4F8] dark:hover:border-[#38BDF8] dark:hover:text-[#38BDF8]"
+          className="inline-flex min-h-[40px] min-w-0 flex-1 items-center justify-center gap-1 rounded-xl border border-[#E2E2F0] bg-white px-2 text-xs font-bold text-[#111120] transition-colors hover:border-[#2563EB] hover:text-[#2563EB] disabled:opacity-45 sm:flex-none sm:gap-1.5 sm:px-6 dark:border-white/10 dark:bg-[#090910] dark:text-[#F4F4F8] dark:hover:border-[#38BDF8] dark:hover:text-[#38BDF8]"
         >
-          <span>Glide Right</span>
-          <ChevronRight className="h-4 w-4" />
+          <span className="truncate">Glide Right</span>
+          <ChevronRight className="h-4 w-4 shrink-0" />
         </button>
       </div>
     </div>

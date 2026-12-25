@@ -63,17 +63,17 @@ export function QrOrderDemo() {
             return (
               <div
                 key={item.id}
-                className="flex items-center justify-between rounded-2xl border border-[#E2E2F0] bg-white px-4 py-3 dark:border-white/[0.08] dark:bg-[#090910]"
+                className="flex items-center justify-between gap-2 rounded-2xl border border-[#E2E2F0] bg-white px-3.5 py-3 sm:px-4 dark:border-white/[0.08] dark:bg-[#090910]"
               >
-                <div>
-                  <p className="text-sm font-bold text-[#111120] dark:text-[#F4F4F8]">
+                <div className="min-w-0">
+                  <p className="break-words text-sm font-bold text-[#111120] dark:text-[#F4F4F8]">
                     {item.name}
                   </p>
                   <p className="font-mono text-xs text-[#55556D] tabular-nums dark:text-[#9494AC]">
                     ${item.price.toFixed(2)}
                   </p>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex shrink-0 items-center gap-2">
                   <button
                     type="button"
                     aria-label={`Remove one ${item.name}`}
@@ -113,11 +113,11 @@ export function QrOrderDemo() {
                 <p className="text-[#55556D] dark:text-[#9494AC]">Add an item to preview the order ticket.</p>
               ) : (
                 SAMPLE_MENU.filter((i) => (cart[i.id] || 0) > 0).map((item) => (
-                  <div key={item.id} className="flex justify-between text-[#55556D] dark:text-[#9494AC]">
-                    <span>
+                  <div key={item.id} className="flex justify-between gap-2 text-[#55556D] dark:text-[#9494AC]">
+                    <span className="min-w-0 break-words">
                       {cart[item.id]}× {item.name}
                     </span>
-                    <span className="font-mono tabular-nums">
+                    <span className="font-mono shrink-0 tabular-nums">
                       ${(cart[item.id] * item.price).toFixed(2)}
                     </span>
                   </div>
@@ -171,7 +171,7 @@ export function ApexDemo() {
         <span className="text-xs text-[#55556D] dark:text-[#9494AC]">
           Preview responsive multi-page catalog reflow across device widths.
         </span>
-        <div className="inline-flex rounded-xl border border-[#E2E2F0] bg-[#EFEFF8] p-0.5 dark:border-white/10 dark:bg-[#090910]">
+        <div className="inline-flex max-w-full flex-wrap rounded-xl border border-[#E2E2F0] bg-[#EFEFF8] p-0.5 dark:border-white/10 dark:bg-[#090910]">
           {([
             { id: 'desktop', label: 'Desktop', Icon: Monitor },
             { id: 'tablet', label: 'Tablet', Icon: Tablet },
@@ -181,7 +181,7 @@ export function ApexDemo() {
               key={id}
               type="button"
               onClick={() => setViewport(id)}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-all sm:px-3 sm:text-xs ${
                 viewport === id
                   ? 'dusk-bg text-white shadow-sm dark:text-[#090910]'
                   : 'text-[#55556D] hover:text-[#111120] dark:text-[#9494AC] dark:hover:text-[#F4F4F8]'
@@ -194,11 +194,11 @@ export function ApexDemo() {
         </div>
       </div>
 
-      <div className="flex justify-center rounded-2xl border border-[#E2E2F0] bg-[#EFEFF8]/70 p-4 dark:border-white/[0.08] dark:bg-[#090910]/70">
+      <div className="flex justify-center rounded-2xl border border-[#E2E2F0] bg-[#EFEFF8]/70 p-3 sm:p-4 dark:border-white/[0.08] dark:bg-[#090910]/70">
         <div
-          className={`w-full overflow-hidden rounded-2xl border border-[#E2E2F0] bg-white p-4 transition-all duration-300 dark:border-white/[0.08] dark:bg-[#11111B] ${maxWidth}`}
+          className={`w-full overflow-hidden rounded-2xl border border-[#E2E2F0] bg-white p-3.5 transition-all duration-300 sm:p-4 dark:border-white/[0.08] dark:bg-[#11111B] ${maxWidth}`}
         >
-          <div className="flex items-center justify-between border-b border-[#E2E2F0] pb-3 text-xs dark:border-white/[0.08]">
+          <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-[#E2E2F0] pb-3 text-xs dark:border-white/[0.08]">
             <span className="font-display font-bold text-[#111120] dark:text-[#F4F4F8]">
               Apex Mobile &amp; Gear
             </span>
@@ -207,20 +207,28 @@ export function ApexDemo() {
 
           <div
             className={`mt-4 grid gap-3 ${
-              viewport === 'desktop' ? 'grid-cols-3' : viewport === 'tablet' ? 'grid-cols-2' : 'grid-cols-1'
+              viewport === 'desktop'
+                ? 'grid-cols-1 sm:grid-cols-3'
+                : viewport === 'tablet'
+                  ? 'grid-cols-1 sm:grid-cols-2'
+                  : 'grid-cols-1'
             }`}
           >
             {APEX_ITEMS.map((item) => (
               <div
                 key={item.name}
-                className="rounded-xl border border-[#E2E2F0] bg-[#F7F7FC] p-3 dark:border-white/[0.08] dark:bg-[#090910]"
+                className="min-w-0 rounded-xl border border-[#E2E2F0] bg-[#F7F7FC] p-3 dark:border-white/[0.08] dark:bg-[#090910]"
               >
                 <div className="h-14 rounded-lg bg-gradient-to-br from-[#2563EB]/30 to-[#E11D48]/30 dark:from-[#38BDF8]/25 dark:to-[#FB7185]/25" />
                 <p className="mt-2.5 font-mono text-[10px] uppercase tracking-wider text-[#2563EB] dark:text-[#38BDF8]">
                   {item.cat}
                 </p>
-                <p className="mt-0.5 text-xs font-bold text-[#111120] dark:text-[#F4F4F8]">{item.name}</p>
-                <p className="mt-1 text-[11px] text-[#55556D] dark:text-[#9494AC]">{item.spec}</p>
+                <p className="mt-0.5 break-words text-xs font-bold text-[#111120] dark:text-[#F4F4F8]">
+                  {item.name}
+                </p>
+                <p className="mt-1 break-words text-[11px] text-[#55556D] dark:text-[#9494AC]">
+                  {item.spec}
+                </p>
               </div>
             ))}
           </div>
@@ -341,11 +349,11 @@ export function LogicCircuitDemo() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl border border-[#E2E2F0] bg-[#EFEFF8] p-0.5 dark:border-white/10 dark:bg-[#090910]">
+        <div className="inline-flex max-w-full flex-wrap rounded-xl border border-[#E2E2F0] bg-[#EFEFF8] p-0.5 dark:border-white/10 dark:bg-[#090910]">
           <button
             type="button"
             onClick={() => setTab('majority')}
-            className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all ${
+            className={`rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-all sm:px-3.5 sm:text-xs ${
               tab === 'majority'
                 ? 'dusk-bg text-white shadow-sm dark:text-[#090910]'
                 : 'text-[#55556D] dark:text-[#9494AC]'
@@ -356,7 +364,7 @@ export function LogicCircuitDemo() {
           <button
             type="button"
             onClick={() => setTab('timer')}
-            className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all ${
+            className={`rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-all sm:px-3.5 sm:text-xs ${
               tab === 'timer'
                 ? 'dusk-bg text-white shadow-sm dark:text-[#090910]'
                 : 'text-[#55556D] dark:text-[#9494AC]'
@@ -373,12 +381,12 @@ export function LogicCircuitDemo() {
 
       {tab === 'majority' ? (
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          <div className="space-y-4 rounded-2xl border border-[#E2E2F0] bg-white p-5 lg:col-span-6 dark:border-white/[0.08] dark:bg-[#090910]">
+          <div className="space-y-4 rounded-2xl border border-[#E2E2F0] bg-white p-4 sm:p-5 lg:col-span-6 dark:border-white/[0.08] dark:bg-[#090910]">
             <p className="text-xs font-medium text-[#55556D] dark:text-[#9494AC]">
               Toggle inputs A, B, and C. Output goes HIGH when 2 or more inputs are 1.
             </p>
 
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
               {([
                 { label: 'Input A', val: a, toggle: () => setA((v) => !v) },
                 { label: 'Input B', val: b, toggle: () => setB((v) => !v) },
@@ -389,7 +397,7 @@ export function LogicCircuitDemo() {
                   type="button"
                   aria-pressed={inp.val}
                   onClick={inp.toggle}
-                  className={`flex flex-col items-center justify-center rounded-2xl border px-3 py-4 transition-all ${
+                  className={`flex flex-col items-center justify-center rounded-2xl border px-2 py-3 transition-all sm:px-3 sm:py-4 ${
                     inp.val
                       ? 'dusk-bg border-transparent text-white dark:text-[#090910]'
                       : 'border-[#E2E2F0] bg-[#F7F7FC] text-[#111120] dark:border-white/10 dark:bg-[#11111B] dark:text-[#F4F4F8]'
@@ -403,8 +411,8 @@ export function LogicCircuitDemo() {
               ))}
             </div>
 
-            <div className="flex items-center justify-between border-t border-[#E2E2F0] pt-4 text-xs dark:border-white/[0.08]">
-              <div className="font-mono space-x-3 text-[#55556D] dark:text-[#9494AC]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E2F0] pt-4 text-xs dark:border-white/[0.08]">
+              <div className="font-mono flex flex-wrap gap-x-3 gap-y-1 text-[#55556D] dark:text-[#9494AC]">
                 <span>AB={result.ab ? 1 : 0}</span>
                 <span>BC={result.bc ? 1 : 0}</span>
                 <span>AC={result.ac ? 1 : 0}</span>

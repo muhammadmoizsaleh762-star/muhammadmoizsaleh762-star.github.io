@@ -99,14 +99,14 @@ export function CaseStudyModal({ project, onClose, onNavigate }: CaseStudyModalP
           </button>
         </div>
 
-        <div className="custom-scroll flex-1 overflow-y-auto px-5 py-5 sm:px-7 sm:py-6">
-          <div className="grid grid-cols-3 gap-4 border-b border-[#E2E2F0] pb-5 dark:border-white/[0.08]">
+        <div className="custom-scroll flex-1 overflow-x-hidden overflow-y-auto px-4 py-4 sm:px-7 sm:py-6">
+          <div className="grid grid-cols-3 gap-2 border-b border-[#E2E2F0] pb-4 sm:gap-4 sm:pb-5 dark:border-white/[0.08]">
             {project.metrics.map((metric) => (
-              <div key={metric.label}>
+              <div key={metric.label} className="min-w-0">
                 <p className="font-mono text-[10px] uppercase tracking-wider text-[#55556D] dark:text-[#9494AC]">
                   {metric.label}
                 </p>
-                <p className="font-display mt-0.5 text-sm font-bold text-[#111120] sm:text-base dark:text-[#F4F4F8]">
+                <p className="font-display mt-0.5 break-words text-xs font-bold leading-snug text-[#111120] sm:text-base dark:text-[#F4F4F8]">
                   {metric.value}
                 </p>
               </div>
@@ -168,12 +168,12 @@ export function CaseStudyModal({ project, onClose, onNavigate }: CaseStudyModalP
           <div
             role="tablist"
             aria-label="Case study sections"
-            className="mt-5 flex items-center gap-1 rounded-xl border border-[#E2E2F0] bg-[#EFEFF8] p-1 sm:inline-flex dark:border-white/[0.08] dark:bg-[#090910]"
+            className="mt-5 flex w-full items-center gap-1 rounded-xl border border-[#E2E2F0] bg-[#EFEFF8] p-1 sm:inline-flex sm:w-auto dark:border-white/[0.08] dark:bg-[#090910]"
           >
             {([
-              { id: 'demo', label: 'Interactive Demo' },
-              { id: 'overview', label: 'Overview' },
-              { id: 'architecture', label: 'Architecture' },
+              { id: 'demo', label: 'Interactive Demo', shortLabel: 'Demo' },
+              { id: 'overview', label: 'Overview', shortLabel: 'Overview' },
+              { id: 'architecture', label: 'Architecture', shortLabel: 'Architecture' },
             ] as const).map((tab) => {
               const isActive = activeTab === tab.id;
               return (
@@ -183,13 +183,14 @@ export function CaseStudyModal({ project, onClose, onNavigate }: CaseStudyModalP
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex-1 whitespace-nowrap rounded-lg px-4 py-2 text-xs font-semibold transition-colors sm:flex-none ${
+                  className={`min-w-0 flex-1 whitespace-nowrap rounded-lg px-2 py-2 text-[11px] font-semibold transition-colors sm:flex-none sm:px-4 sm:text-xs ${
                     isActive
                       ? 'dusk-bg text-white shadow-sm dark:text-[#090910]'
                       : 'text-[#55556D] hover:text-[#111120] dark:text-[#9494AC] dark:hover:text-[#F4F4F8]'
                   }`}
                 >
-                  {tab.label}
+                  <span className="sm:hidden">{tab.shortLabel}</span>
+                  <span className="hidden sm:inline">{tab.label}</span>
                 </button>
               );
             })}
@@ -275,14 +276,15 @@ export function CaseStudyModal({ project, onClose, onNavigate }: CaseStudyModalP
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-[#E2E2F0] bg-[#EFEFF8] px-5 py-3.5 sm:px-7 dark:border-white/[0.08] dark:bg-[#090910]">
+        <div className="flex items-center justify-between gap-2 border-t border-[#E2E2F0] bg-[#EFEFF8] px-4 py-3 sm:px-7 sm:py-3.5 dark:border-white/[0.08] dark:bg-[#090910]">
           <button
             type="button"
             onClick={() => onNavigate('prev')}
             className="inline-flex min-h-[38px] items-center gap-1.5 font-display text-xs font-bold text-[#111120] transition-colors hover:text-[#2563EB] dark:text-[#F4F4F8] dark:hover:text-[#38BDF8]"
           >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Previous Project</span>
+            <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="sm:hidden">Previous</span>
+            <span className="hidden sm:inline">Previous Project</span>
           </button>
 
           <button
@@ -290,8 +292,9 @@ export function CaseStudyModal({ project, onClose, onNavigate }: CaseStudyModalP
             onClick={() => onNavigate('next')}
             className="inline-flex min-h-[38px] items-center gap-1.5 font-display text-xs font-bold text-[#111120] transition-colors hover:text-[#2563EB] dark:text-[#F4F4F8] dark:hover:text-[#38BDF8]"
           >
-            <span>Next Project</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="sm:hidden">Next</span>
+            <span className="hidden sm:inline">Next Project</span>
+            <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </button>
         </div>
       </div>
